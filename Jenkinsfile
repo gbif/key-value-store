@@ -75,11 +75,21 @@ pipeline {
     }
 
     stage('Build and push Docker image') {
-      environment {
-          VERSION = utils.getReleaseVersion(params.RELEASE_VERSION, POM_VERSION)
+      when {
+        not { expression { params.RELEASE && params.DRY_RUN_RELEASE } }
       }
       steps {
-        sh 'build/kvs-indexing-docker-build.sh ${VERSION}'
+        script {
+          if (params.RELEASE) {
+            // release:perform builds the released version from target/checkout
+            def version = utils.getReleaseVersion(params.RELEASE_VERSION, POM_VERSION)
+            withEnv(['IS_M2RELEASEBUILD=true']) {
+              sh "build/kvs-indexing-docker-build.sh ${version} target/checkout/kvs-indexing"
+            }
+          } else {
+            sh "build/kvs-indexing-docker-build.sh ${POM_VERSION}"
+          }
+        }
       }
     }
 
