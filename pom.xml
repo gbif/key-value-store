@@ -73,10 +73,10 @@
         <project.resources.sourceEncoding>${encoding}</project.resources.sourceEncoding>
 
         <!-- GBIF libraries -->
-        <gbif-api.version>2.4.32-SNAPSHOT</gbif-api.version>
-        <dwc-api.version>2.1.17-SNAPSHOT</dwc-api.version>
+        <gbif-api.version>2.4.32</gbif-api.version>
+        <dwc-api.version>2.1.17</dwc-api.version>
         <gbif-parsers.version>0.63</gbif-parsers.version>
-        <geocode-api.version>2.0.8-SNAPSHOT</geocode-api.version>
+        <geocode-api.version>2.1.0</geocode-api.version>
 
         <!-- Common libraries -->
         <apache.beam.version>2.34.0</apache.beam.version>
